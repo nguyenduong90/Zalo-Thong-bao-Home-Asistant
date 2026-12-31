@@ -1,0 +1,16 @@
+configuration:
+  bot_token:
+    name: Token do Zalo Bot Manager cấp
+    description: Dán token của bot riêng, giữ bí mật.
+  pairing_code:
+    name: Mã ghép riêng
+    description: Tự tạo 16–64 ký tự ngẫu nhiên gồm chữ và số. Đổi mã rồi khởi động lại để thu hồi chủ cũ.
+  timezone:
+    name: Múi giờ
+    description: Dùng Asia/Ho_Chi_Minh tại Việt Nam.
+  entities:
+    name: Thiết bị cho phép tra cứu
+    description: Đặt tên ngắn. Chọn value cho số đo, counter cho bộ đếm tích lũy hoặc switch cho bật tắt.
+  agent_id:
+    name: Trợ lý hội thoại
+    description: Để trống để tắt. Chỉ câu hỏi bắt đầu bằng /ai mới được chuyển đi.

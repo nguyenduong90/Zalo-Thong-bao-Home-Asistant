@@ -1,0 +1,18 @@
+name: Check add-on
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python -m unittest discover -s tests -v
+      - run: docker build -t zalo-check ./zalo_bot
+      - run: docker run --rm zalo-check python -c "import bot, reports, zoneinfo; zoneinfo.ZoneInfo('Asia/Ho_Chi_Minh')"

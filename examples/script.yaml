@@ -1,0 +1,17 @@
+alias: Gửi tin Zalo
+description: Tạo script, đặt ID là script.zalo_gui_tin và dùng trong các automation.
+fields:
+  message:
+    name: Tin nhắn
+    required: true
+    selector:
+      text:
+        multiline: true
+sequence:
+  - action: hassio.app_stdin
+    data:
+      app: f09d7bdb_zalo_bot_viet
+      input:
+        message: "{{ message }}"
+mode: queued
+max: 10

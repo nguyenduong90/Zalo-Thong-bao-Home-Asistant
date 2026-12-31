@@ -1,0 +1,14 @@
+alias: Zalo • Cửa mở quá 5 phút
+description: Thay binary_sensor.cua_chinh và mã ứng dụng trước khi bật.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.cua_chinh
+    to: "on"
+    for: "00:05:00"
+actions:
+  - action: hassio.app_stdin
+    data:
+      app: f09d7bdb_zalo_bot_viet
+      input:
+        message: "Cửa chính đang mở hơn 5 phút. Kiểm tra lúc {{ now().strftime('%H:%M') }}."
+mode: single

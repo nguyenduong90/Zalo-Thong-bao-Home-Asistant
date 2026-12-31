@@ -1,0 +1,26 @@
+name: Zalo Bot Việt
+version: "0.1.0"
+slug: zalo_bot_viet
+description: Ghép Zalo riêng tư, xem cảm biến và nhận thông báo từ Home Assistant.
+url: https://github.com/nguyenduong90/Zalo-Thong-bao-Home-Asistant
+arch: [aarch64, amd64]
+startup: application
+boot: auto
+init: false
+stdin: true
+homeassistant_api: true
+options:
+  bot_token: ""
+  pairing_code: ""
+  timezone: Asia/Ho_Chi_Minh
+  entities: []
+  agent_id: ""
+schema:
+  bot_token: password
+  pairing_code: password
+  timezone: str
+  entities:
+    - name: str
+      entity_id: str
+      kind: list(value|counter|switch)
+  agent_id: str?

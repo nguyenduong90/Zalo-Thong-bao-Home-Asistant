@@ -1,0 +1,18 @@
+alias: Zalo • Nhiệt độ buổi sáng
+description: Thay sensor.nhiet_do và mã ứng dụng trước khi bật.
+triggers:
+  - trigger: time
+    at: "06:00:00"
+actions:
+  - action: hassio.app_stdin
+    data:
+      app: f09d7bdb_zalo_bot_viet
+      input:
+        message: >-
+          {% set v = states('sensor.nhiet_do') %}
+          {% if is_number(v) %}
+            Nhiệt độ sáng nay {{ v }} {{ state_attr('sensor.nhiet_do', 'unit_of_measurement') or '' }}.
+          {% else %}
+            Cảm biến nhiệt độ chưa có dữ liệu.
+          {% endif %}
+mode: single
